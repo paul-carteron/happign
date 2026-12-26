@@ -39,6 +39,83 @@ test_that("build_iso_query works", {
    expect_match(req$url,
                 "https://data.geopf.fr/navigation/isochrone")
    expect_equal(req$options$ssl_verifypeer, 0)
+
+   req_list <- build_iso_query(
+      point = x_to_iso(happign:::point),
+      source = "pgr",
+      value = 5,
+      type = "time",
+      profile = "car",
+      direction = "departure",
+      constraints = NULL,
+      distance_unit = NULL,
+      time_unit = "minute"
+   )
+
+   expect_match(req_list$url, "point=-4\\.344%2C47\\.813")
+})
+
+test_that("get_iso parses IGN wrapper response and standard GeoJSON", {
+
+   ign_wrapper_body <- paste0(
+      '{"point":"-4.344,47.813","resource":"bdtopo-valhalla",',
+      '"resourceVersion":"2026-12-25","costType":"time","costValue":5,',
+      '"timeUnit":"minute","profile":"car","direction":"departure",',
+      '"crs":"EPSG:4326","geometry":{"coordinates":[[[-4.326999,47.840024],',
+      '[-4.344,47.813],[-4.320,47.813],[-4.326999,47.840024]]],',
+      '"type":"Polygon"},"constraints":[]}'
+   )
+
+   httr2::with_mocked_responses(
+      \(req) httr2::response(
+         status_code = 200,
+         headers = list("Content-Type" = "application/json"),
+         body = charToRaw(ign_wrapper_body)
+      ),
+      {
+         iso <- get_isochrone(happign:::point, 5)
+         expect_s3_class(iso, "sf")
+         expect_true(all(st_is(iso, "POLYGON")))
+         expect_true(all(st_is_valid(iso)))
+         expect_named(iso, "geometry")
+         expect_equal(nrow(iso), 1L)
+         expect_equal(sf::st_crs(iso)$epsg, 4326L)
+         coords <- sf::st_coordinates(iso)
+         expect_equal(unname(coords[1, "X"]), -4.326999, tolerance = 1e-6)
+         expect_equal(unname(coords[1, "Y"]), 47.840024, tolerance = 1e-6)
+
+         isos <- get_iso(c(happign:::point, happign:::point), 5)
+         expect_s3_class(isos, "sf")
+         expect_true(all(st_is(isos, "POLYGON")))
+         expect_named(isos, "geometry")
+         expect_equal(nrow(isos), 2L)
+
+         dist <- get_isodistance(happign:::point, 500)
+         expect_s3_class(dist, "sf")
+         expect_true(all(st_is(dist, "POLYGON")))
+         expect_named(dist, "geometry")
+      }
+   )
+
+   geojson_feature_body <- paste0(
+      '{"type":"Feature","properties":{},',
+      '"geometry":{"type":"Polygon","coordinates":[[[-4.344,47.813],',
+      '[-4.340,47.813],[-4.340,47.817],[-4.344,47.817],[-4.344,47.813]]]}}'
+   )
+
+   httr2::with_mocked_responses(
+      \(req) httr2::response(
+         status_code = 200,
+         headers = list("Content-Type" = "application/json"),
+         body = charToRaw(geojson_feature_body)
+      ),
+      {
+         iso_geojson <- get_isochrone(happign:::point, 5)
+         expect_s3_class(iso_geojson, "sf")
+         expect_true(all(st_is(iso_geojson, "POLYGON")))
+         expect_named(iso_geojson, "geometry")
+      }
+   )
 })
 
 # test_that("get_iso_works", {

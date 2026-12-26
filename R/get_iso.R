@@ -61,7 +61,8 @@
 #' @return object of class `sf` with `POLYGON` geometry
 #'
 #' @importFrom sf read_sf st_make_valid
-#' @importFrom httr2 req_perform_parallel resps_data resp_body_string
+#' @importFrom httr2 req_perform_parallel resps_data resp_body_json resp_body_string
+#' @importFrom jsonlite toJSON
 #'
 #' @export
 #'
@@ -125,8 +126,8 @@ get_iso <- function(x,
                   constraints = constraints)
    # To-Do : test for Null response (ex : 5 "second")
    resps <- req_perform_parallel(reqs, on_error = "continue") |>
-      resps_data(\(resp) resp_body_string(resp)) |>
-      lapply(read_sf)
+      resps_data(iso_to_geojson) |>
+      lapply(read_sf, quiet = TRUE)
 
 
    res <- do.call(rbind, resps) |>
@@ -134,6 +135,24 @@ get_iso <- function(x,
 
    return(res)
 
+}
+
+#' @title iso_to_geojson
+#' @description extract GeoJSON geometry string from an isochrone API response
+#'
+#' @param resp `httr2_response` object.
+#'
+#' @noRd
+#' @return a length-1 character string containing GeoJSON
+iso_to_geojson <- function(resp){
+
+   body <- resp_body_json(resp, simplifyVector = FALSE)
+
+   if (is.list(body) && !is.null(body$geometry) && is.null(body$type)) {
+      return(as.character(toJSON(body$geometry, auto_unbox = TRUE, digits = NA)))
+   }
+
+   resp_body_string(resp)
 }
 
 #' @title x_to_iso
@@ -182,7 +201,7 @@ build_iso_query <- function(point, source, value,
    req <- request("https://data.geopf.fr/") |>
       req_url_path_append("navigation", "isochrone") |>
       req_options(ssl_verifypeer = 0) |>
-      req_url_query(point = point,
+      req_url_query(point = unlist(point, use.names = FALSE),
                     resource =  paste0("bdtopo-", source),
                     costValue = value,
                     costType = type,
