@@ -3,7 +3,7 @@
 Calculates isochrones or isodistances in France from an sf object using
 the IGN API on the Géoportail platform. The reference data comes from
 the IGN BD TOPO® database. For further information see IGN
-[documentation.](https://cartes.gouv.fr/explorer-les-cartes/)
+[documentation.](https://geoservices.ign.fr/documentation/services/api-et-services-ogc/isochrone/api)
 
 ## Usage
 

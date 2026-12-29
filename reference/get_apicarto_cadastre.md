@@ -98,7 +98,7 @@ is rejected with an error to avoid unintended queries.
 BD Parcellaire (`"bdp"`) is no longer updated and its use is
 discouraged. PCI Express (`"pci"`) is strongly recommended and will
 become mandatory. See IGN's [product comparison
-table](https://cartes.gouv.fr/explorer-les-cartes/).
+table](https://geoservices.ign.fr/sites/default/files/2021-07/Comparatif_PEPCI_BDPARCELLAIRE.pdf).
 
 ## Examples
 

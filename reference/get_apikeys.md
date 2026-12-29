@@ -1,7 +1,8 @@
 # List of all API keys from IGN
 
 All API keys are manually extract from this
-[table](https://cartes.gouv.fr/explorer-les-cartes/) provided by IGN.
+[table](https://geoservices.ign.fr/documentation/services/tableau_ressources)
+provided by IGN.
 
 ## Usage
 
