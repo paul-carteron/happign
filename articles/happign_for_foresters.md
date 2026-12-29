@@ -65,8 +65,6 @@ download it with `get_apicarto_cadastre`. We will work only on section
 ``` r
 
 camors_parcels <- get_apicarto_cadastre(insee_code, type = "parcelle", section = "H")
-#> ⠙ iterating 1 done (0.41/s) | 2.4s
-#> iterating ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 
 tm_shape(camors_parcels)+
    tm_polygons(fill_alpha = 0, lwd = 0.5)+

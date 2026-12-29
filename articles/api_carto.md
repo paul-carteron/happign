@@ -80,8 +80,6 @@ data("com_2025", package = "happign")
 ker_insee_code <- com_2025[startsWith(com_2025$NCC_COM, "KER"), "COM"]
 ker_borders <- get_apicarto_cadastre(ker_insee_code, type = "commune")
 #> Warning: No data found for : 29092
-#> ⠙ iterating 1 done (0.37/s) | 2.7s
-#> iterating ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 
 # result
 tm_shape(ker_borders)+

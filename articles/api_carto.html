@@ -164,8 +164,6 @@ with “ker”</p>
 <span><span class="va">ker_insee_code</span> <span class="op">&lt;-</span> <span class="va">com_2025</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/startsWith.html" class="external-link">startsWith</a></span><span class="op">(</span><span class="va">com_2025</span><span class="op">$</span><span class="va">NCC_COM</span>, <span class="st">"KER"</span><span class="op">)</span>, <span class="st">"COM"</span><span class="op">]</span></span>
 <span><span class="va">ker_borders</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_apicarto_cadastre.html">get_apicarto_cadastre</a></span><span class="op">(</span><span class="va">ker_insee_code</span>, type <span class="op">=</span> <span class="st">"commune"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning: No data found for : 29092</span></span>
-<span><span class="co">#&gt; ⠙ iterating 1 done (0.37/s) | 2.7s</span></span>
-<span><span class="co">#&gt; iterating <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span> 100% | ETA:  0s</span></span>
 <span></span>
 <span><span class="co"># result</span></span>
 <span><span class="fu"><a href="https://r-tmap.github.io/tmap/reference/tm_shape.html" class="external-link">tm_shape</a></span><span class="op">(</span><span class="va">ker_borders</span><span class="op">)</span><span class="op">+</span></span>
