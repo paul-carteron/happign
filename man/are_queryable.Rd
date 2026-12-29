@@ -8,7 +8,7 @@ are_queryable(apikey)
 }
 \arguments{
 \item{apikey}{API key from \code{get_apikeys()} or directly
-from the \href{https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/}{IGN website}}
+from the \href{https://geoservices.ign.fr/services-web-experts}{IGN website}}
 }
 \value{
 \code{character} containing the name of the queryable layers

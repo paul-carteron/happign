@@ -11,7 +11,7 @@ get_apikeys()
 }
 \description{
 All API keys are manually extract from this
-\href{https://cartes.gouv.fr/explorer-les-cartes/}{table}
+\href{https://geoservices.ign.fr/documentation/services/tableau_ressources}{table}
 provided by IGN.
 }
 \examples{
