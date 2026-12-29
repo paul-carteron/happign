@@ -65,7 +65,7 @@ An object of class `sf`.
 
 - `get_wfs` use ECQL language : a query language created by the
   OpenGeospatial Consortium. More info about ECQL language can be found
-  [here](https://docs.geoserver.org/latest/en/user/filter/ecql_reference.html).
+  [here](https://docs.geoserver.org/latest/en/user/filter/ecql_reference/).
 
 ## See also
 

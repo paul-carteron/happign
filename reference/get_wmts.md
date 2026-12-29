@@ -26,7 +26,7 @@ get_wmts(x,
 
   `character`; layer name from `get_layers_metadata(apikey, "wms")` or
   directly from [IGN
-  website](https://geoservices.ign.fr/services-web-experts).
+  website](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/).
 
 - zoom:
 
@@ -34,7 +34,7 @@ get_wmts(x,
   tiles covers a large geographical area. In other words, the smaller
   the zoom level, the less precise the resolution. For conversion
   between zoom level and resolution see [WMTS IGN
-  Documentation](https://geoservices.ign.fr/documentation/services/services-geoplateforme/diffusion#70062)
+  Documentation](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/diffusion/#70062)
 
 - crs:
 

@@ -2,6 +2,16 @@
 
 ## happign (development version)
 
+## happign 0.3.9
+
+Function: \*
+[`get_wmts()`](https://paul-carteron.github.io/happign/reference/get_wmts.md)
+: More robust gdal options for downloading, warping and creating raster
+([\#50](https://github.com/paul-carteron/happign/issues/50)) \*
+[`get_iso()`](https://paul-carteron.github.io/happign/reference/get_iso.md)
+: Update to new API responses
+([\#51](https://github.com/paul-carteron/happign/issues/51))
+
 ## happign 0.3.8
 
 CRAN release: 2026-02-19

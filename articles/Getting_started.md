@@ -52,7 +52,7 @@ returns data usable in R.
 
 Layer names can be obtained directly from the IGN website. For example,
 in the **WFS** service, the first layer listed in the [*Administratif*
-category](https://geoservices.ign.fr/services-web-experts-administratif)
+category](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/)
 is: `"ADMINEXPRESS-COG-CARTO.LATEST:arrondissement"`
 
 To avoid copying layer names manually, `happign` provides the
@@ -207,7 +207,7 @@ resolution.
 reference system as the `crs` parameter.*
 
 The [*Altimétrie*
-category](https://geoservices.ign.fr/services-web-experts-altimetrie)
+category](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/)
 provides several elevation-related datasets. A common example is the
 **Digital Elevation Model (DEM)**.
 
