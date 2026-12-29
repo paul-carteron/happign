@@ -41,12 +41,12 @@ the use of APIs and Web services remains complex to set up in R. The
 ### Rights of use for IGN data
 
 Data from [IGN geoservice
-website](https://geoservices.ign.fr/presentation) are free and available
+website](https://cartes.gouv.fr/decouvrir/rechercher-une-donnee/) are free and available
 in open license. SCAN 25®, SCAN 100® and SCAN OACI data are free to
 download or stream, but any professional or individual wishing to
 develop a commercial paper or digital offer for the general public will
 have to pay a fee according to the [General Conditions of
-Use](https://geoservices.ign.fr/cgu-licences).
+Use]( https://cartes.gouv.fr/cgu).
 
 ### Installation
 

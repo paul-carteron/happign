@@ -80,7 +80,7 @@ Possible interpretations:
 
 BD Parcellaire (\code{"bdp"}) is no longer updated and its use is discouraged.
 PCI Express (\code{"pci"}) is strongly recommended and will become mandatory.
-See IGN's \href{https://geoservices.ign.fr/sites/default/files/2021-07/Comparatif_PEPCI_BDPARCELLAIRE.pdf}{product comparison table}.
+See IGN's \href{https://cartes.gouv.fr/explorer-les-cartes/}{product comparison table}.
 }
 \examples{
 \dontrun{

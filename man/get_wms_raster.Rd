@@ -18,7 +18,7 @@ get_wms_raster(x,
 
 \item{layer}{\code{character}; layer name obtained from
 \code{get_layers_metadata("wms-r")} or the
-\href{https://geoservices.ign.fr/services-web-experts}{IGN website}.}
+\href{https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/}{IGN website}.}
 
 \item{res}{\code{numeric}; resolution specified in the units of
 the coordinate system (e.g., meters for EPSG:2154, degrees for EPSG:4326).

@@ -11,14 +11,14 @@ test_that("x_to_iso works", {
    expect_error(x_to_iso(NaN), "numeric")
 
    one_point <- x_to_iso(happign:::point)
-   expect_equal(class(one_point), "list")
+   expect_equal(class(one_point), "character")
    expect_length(one_point, 1)
-   expect_equal(one_point, list("-4.344,47.813"))
+   expect_equal(one_point, "-4.344,47.813")
 
    multiple_point <- x_to_iso(c(happign:::point, happign:::point))
-   expect_equal(class(multiple_point), "list")
+   expect_equal(class(multiple_point), "character")
    expect_length(multiple_point, 2)
-   expect_equal(multiple_point, list("-4.344,47.813", "-4.344,47.813"))
+   expect_equal(multiple_point, c("-4.344,47.813", "-4.344,47.813"))
 
 })
 
