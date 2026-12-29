@@ -39,12 +39,14 @@ You can install the released version of happign from
 [CRAN](https://CRAN.R-project.org) with:
 
 ``` r
+
 install.packages("happign")
 ```
 
 And the development version from [GitHub](https://github.com/) with:
 
 ``` r
+
 # install.packages("devtools")
 devtools::install_github("paul-carteron/happign")
 ```

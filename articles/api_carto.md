@@ -1,6 +1,7 @@
 # API Carto
 
 ``` r
+
 knitr::opts_chunk$set(
   collapse = TRUE,
   out.width = "100%",
@@ -11,6 +12,7 @@ knitr::opts_chunk$set(
 ```
 
 ``` r
+
 library(happign)
 library(sf)
 library(tmap)
@@ -57,6 +59,7 @@ We’ll start with a simple example : retrieve borders of a town.
 
 ``` r
 
+
 penmarch <- get_apicarto_cadastre("29158", type = "commune")
 
 # result
@@ -70,6 +73,7 @@ consult existing codes from the internal dataframe `com_2025`. Below an
 exemple that find all commune starting with “ker”
 
 ``` r
+
 data("com_2025", package = "happign")
 
 # all town starting with "KER", yes I'm coming from "La Bretagne"
@@ -90,6 +94,7 @@ the Center of the Land taxes. In this example a false simplified
 cadastral matrix is used.
 
 ``` r
+
 cad_mat <- data.frame(CODE_DEP = rep("29", 10),
                       CODE_COM = rep("158", 10),
                       SECTION = rep(c("AX", "AV"), each = 5),
@@ -113,6 +118,7 @@ All layer available have the GPU are retrieved using
 [`get_gpu_layers()`](https://paul-carteron.github.io/happign/reference/get_gpu_layers.md)
 
 ``` r
+
 all <- names(get_gpu_layers())
 document_urbanisme <- names(get_gpu_layers("du"))
 ```
@@ -125,6 +131,7 @@ neither a local map nor a local urban plan (PLU, PLUi) nor a document in
 replacement of a PLU.
 
 ``` r
+
 is_rnu <- get_apicarto_gpu("29158", layer = "municipality")
 is_rnu$is_rnu
 #> [1] FALSE
@@ -148,6 +155,7 @@ The first step is to find out if urban planning document are available
 if it is the case, find the document’s partition i.e. its ID :
 
 ``` r
+
 # find out if documents are available
 penmarch <- get_apicarto_cadastre("29158", "commune")
 doc <- get_apicarto_gpu(st_centroid(penmarch), "document") 
@@ -162,6 +170,7 @@ resources for a specific document. The different resources available are
 specified in the documentation of the function `?get_apicarto_gpu()`
 
 ``` r
+
 zone_urba <- get_apicarto_gpu(partition, "zone-urba")
 
 # click on polygon for legend
@@ -173,6 +182,7 @@ Because `get_apicarto_gpu` is vectorized on `x`, many insee code or
 partition can be queried.
 
 ``` r
+
 all_ker_gpu <- get_apicarto_gpu(ker_borders$code_insee, "municipality")
 ```
 
@@ -191,6 +201,7 @@ Partition of “assiette” and “generateur” are quite complicated to found
 so generally geometry is used.
 
 ``` r
+
 penmarch <- get_apicarto_cadastre("29158")
 assiette <- get_apicarto_gpu(penmarch, "assiette-sup-s")
 generateur <- get_apicarto_gpu(penmarch, "generateur-sup-s")
@@ -207,6 +218,7 @@ When using SUP layers, you can filter by category. Here all historical
 monument of Penmarch.
 
 ``` r
+
 assiette_mh <- get_apicarto_gpu(penmarch, "assiette-sup-s", "AC1")
 generateur_mh <- get_apicarto_gpu(penmarch, "generateur-sup-s", "AC1")
 
@@ -223,6 +235,7 @@ type : point, line, polygon. If you want to query them all you can loop
 over it.
 
 ``` r
+
 all_generateur_layers <- names(get_gpu_layers("generateur"))
 generateurs <- lapply(all_generateur_layers, \(x) get_apicarto_gpu(penmarch, x)) |>
    setNames(all_generateur_layers)

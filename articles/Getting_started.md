@@ -6,6 +6,7 @@ We can load the `happign` package, and some additional packages we will
 need (`sf` to manipulate spatial data and `tmap` to create maps)
 
 ``` r
+
 library(happign)
 library(sf)
 library(tmap)
@@ -62,6 +63,7 @@ most up-to-date list of available layers.
 This function can be used with **WFS**, **WMS**, and **WMTS** services:
 
 ``` r
+
 wfs_layers <- get_layers_metadata(data_type = "wfs")
 wms_layers <- get_layers_metadata(data_type = "wms-r")
 wmts_layers <- get_layers_metadata(data_type = "wmts")
@@ -80,6 +82,7 @@ In the following example, we focus on the town of **Penmarc’h**
 in `happign` and will be used as the area of interest.
 
 ``` r
+
 penmarch <- sf::read_sf(system.file("extdata/penmarch.shp", package = "happign"))
 ```
 
@@ -93,6 +96,7 @@ In this first example, we retrieve the administrative boundaries of
 Penmarc’h.
 
 ``` r
+
 penmarch_borders <- get_wfs(
   x = penmarch,
   layer = "LIMITES_ADMINISTRATIVES_EXPRESS.LATEST:commune"
@@ -100,6 +104,7 @@ penmarch_borders <- get_wfs(
 ```
 
 ``` r
+
 # Plotting result
 tm_shape(penmarch_borders) +
   tm_polygons() +
@@ -157,6 +162,7 @@ Default predicate is
 [`relate()`](https://paul-carteron.github.io/happign/reference/spatial_predicates.md).
 
 ``` r
+
 roundabout <- get_wfs(
   x = penmarch_borders,
   layer = "BDCARTO_V5:rond_point",
@@ -165,6 +171,7 @@ roundabout <- get_wfs(
 ```
 
 ``` r
+
 # Plotting result
 tm_shape(penmarch_borders) +
   tm_polygons() +
@@ -209,6 +216,7 @@ used to download a DEM. For elevation data, we are interested in numeric
 pixel values rather than RGB colors, which is why `rgb = FALSE` is used.
 
 ``` r
+
 layers_metadata <- get_layers_metadata("wms-r", "altimetrie")
 dem_layer <- layers_metadata[3, 1] # ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES
 
@@ -227,6 +235,7 @@ mnt[mnt < 0] <- NA
 ```
 
 ``` r
+
 tm_shape(mnt) +
   tm_raster(
     col.scale  = tm_scale_continuous(values = "terrain", value.na = "grey"),
@@ -260,6 +269,7 @@ is generally preferable to WMS**, as it is faster and better suited for
 map display.
 
 ``` r
+
 layers_metadata <- get_layers_metadata("wmts", "ortho")
 ortho_layer <- layers_metadata[1, 3] # ORTHOIMAGERY.ORTHOPHOTOS
 tiny_penmarch <- read_sf(system.file("extdata/penmarch.shp", package = "happign"))
@@ -272,6 +282,7 @@ hr_ortho <- get_wmts(
 ```
 
 ``` r
+
 tm_shape(hr_ortho) +
   tm_rgb() +
   tm_shape(penmarch_borders) +

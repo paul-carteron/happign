@@ -1,6 +1,7 @@
 # happign for forester
 
 ``` r
+
 knitr::opts_chunk$set(
   collapse = TRUE,
   out.width = "100%",
@@ -11,6 +12,7 @@ knitr::opts_chunk$set(
 ```
 
 ``` r
+
 library(happign)
 library(sf)
 library(ggplot2)
@@ -28,6 +30,7 @@ from the insee code. For convenience, `happign` provides a table
 containing all insee codes (`data("com_2025")`).
 
 ``` r
+
 data("com_2025", package = "happign")
 
 #search communes name Camors and extract insee code
@@ -44,6 +47,7 @@ An other way of getting borders without Apicarto is to use ECQL language
 to directly query IGN WFS geoservers.
 
 ``` r
+
 camors2 <- get_wfs(
    layer = "ADMINEXPRESS-COG-CARTO.LATEST:commune",
    query = "nom_officiel_en_majuscules LIKE 'CAMORS'"
@@ -59,6 +63,7 @@ download it with `get_apicarto_cadastre`. We will work only on section
 `"H"`.
 
 ``` r
+
 camors_parcels <- get_apicarto_cadastre(insee_code, type = "parcelle", section = "H")
 
 tm_shape(camors_parcels)+
@@ -83,10 +88,9 @@ the new one BD Forêt V2 that can be accessed with “burger menu” on the
 top left of interactive map below.
 
 ``` r
+
 layer_v1 <- "LANDCOVER.FORESTINVENTORY.V1:resu_bdv1_shape"
 bd_foret_v1 <- get_wfs(camors, layer_v1, predicate = intersects())
-#> ⠙ iterating 1 done (0.46/s) | 2.2s
-#> iterating ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 
 layer_v2 <- "LANDCOVER.FORESTINVENTORY.V2:formation_vegetale"
 bd_foret_v2 <- get_wfs(camors, layer_v2, predicate = intersects())
@@ -102,12 +106,18 @@ tm_shape(bd_foret_v2) +
                 fill.legend = tm_legend_hide()) +
 tm_shape(camors) +
    tm_borders(lwd = 2)
+#> [deprecated] The arguments `popup.vars` and `popup.format` of `tm_polygons()`
+#> are deprecated.
+#> ℹ Use `popup` with `tm_popup()` instead, e.g. `popup = tm_popup(vars = ...,
+#>   format = ...)`.
+#> This message is displayed once every 8 hours.
 ```
 
 More calculations can be done to get a better understanding of forest
 type. Below, areas per species are calculated :
 
 ``` r
+
 bd_foret_v2$area <- as.numeric(st_area(bd_foret_v2) / 10000)
 
 # Aggregate by essence
@@ -154,6 +164,7 @@ them. In the example code below i only search for ZNIEFF.
 Again, you can click on map, point and shape for more informations.
 
 ``` r
+
 wfs <- get_layers_metadata("wfs")
 znieff_layers <- wfs$Name[grepl("ZNIEFF", wfs$Name, ignore.case = TRUE)]
 
@@ -182,6 +193,7 @@ It is thus easy to find the height of the trees by subtracting the MNT
 from the MNS.
 
 ``` r
+
 mnt_layer <- "ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES"
 mnt <- get_wms_raster(camors_parcels, mnt_layer, res = 10, crs = 2154, rgb = FALSE)
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
@@ -207,8 +219,6 @@ tm_shape(camors_parcels, is.main = TRUE)+
    tm_borders() +
 tm_shape(camors)+
    tm_borders(lwd = 2, col = "firebrick") 
-#> Warning: tm_scale_intervals `label.style = "continuous"` implementation in view mode
-#> work in progress
 ```
 
 ## NDVI
@@ -240,6 +250,7 @@ thumb, such as:
   tropical rainforests (0.6 to 0.8).
 
 ``` r
+
 # In fact IRC have 80cm resolution, but to avoid too slow ploting, res = 5 is used
 # I also add a buffer to have more than the area
 irc <- get_wms_raster(st_buffer(camors_parcels, 500),
@@ -271,8 +282,6 @@ tm_shape(ndvi)+
       )+
 tm_shape(camors_parcels, is.main = TRUE)+
    tm_borders(lwd = 2, col = "blue")
-#> Warning: tm_scale_intervals `label.style = "continuous"` implementation in view mode
-#> work in progress
 ```
 
 ## The gloss index
@@ -285,6 +294,7 @@ atmosphere). The gloss index allows us to estimate whether the observed
 surface feature is light or dark.
 
 ``` r
+
 # calculate gloss_index from near_infrared and infrared
 gloss_fun <- function(nir, red){
   sqrt(red^2 + nir^2)
@@ -322,6 +332,7 @@ administrative entities of the national territory. So you can find in it
 For the example below I choose to download all water-related data :
 
 ``` r
+
 cour_eau <- get_wfs(camors, "BDTOPO_V3:cours_d_eau", intersects())
 detail_hydro <- get_wfs(camors, "BDTOPO_V3:detail_hydrographique", intersects())
 surf_hydro <- get_wfs(camors, "BDTOPO_V3:surface_hydrographique", intersects()) # water detected by satellite
