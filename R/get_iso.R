@@ -93,15 +93,17 @@
 #' area <- st_intersection(isochrones)
 #' qtm(communes_centroid, fill = "red")+ qtm(area[area$origins == "1:3",])
 #' }
-get_iso <- function(x,
-                    value,
-                    type = "time",
-                    profile = "pedestrian",
-                    time_unit = "minute",
-                    distance_unit = "meter",
-                    direction = "departure",
-                    source = "pgr",
-                    constraints = NULL){
+get_iso <- function(
+      x,
+      value,
+      type = "time",
+      profile = "pedestrian",
+      time_unit = "minute",
+      distance_unit = "meter",
+      direction = "departure",
+      source = "pgr",
+      constraints = NULL
+   ){
 
    # test input args ----
    match.arg(type, c("time", "distance"))
@@ -113,26 +115,31 @@ get_iso <- function(x,
 
    x <- x_to_iso(x)
 
-   reqs <- lapply(x,
-                  build_iso_query,
-                  value = value,
-                  type = type,
-                  profile = profile,
-                  time_unit = time_unit,
-                  distance_unit = distance_unit,
-                  direction = direction,
-                  source = source,
-                  constraints = constraints)
+   reqs <- lapply(
+      x,
+      build_iso_query,
+      value = value,
+      type = type,
+      profile = profile,
+      time_unit = time_unit,
+      distance_unit = distance_unit,
+      direction = direction,
+      source = source,
+      constraints = constraints
+   )
+
    # To-Do : test for Null response (ex : 5 "second")
-   resps <- req_perform_parallel(reqs, on_error = "continue") |>
-      resps_data(\(resp) resp_body_string(resp)) |>
-      lapply(read_sf)
+   resps <- req_perform_parallel(reqs, on_error = "continue")
 
+   iso <- resps |>
+      resps_data(\(resp) {
+         x <- resp_body_json(resp)
+         x[lengths(x) == 0L] <- NA #convert NULL to NA for list2DF
+         list2DF(x)
+      }) |>
+      sf::st_as_sf(wkt = "geometry", crs = 4326)
 
-   res <- do.call(rbind, resps) |>
-      st_make_valid()
-
-   return(res)
+   return(iso)
 
 }
 
@@ -144,7 +151,7 @@ get_iso <- function(x,
 #' @importFrom sf st_geometry st_geometry_type st_is st_transform
 #'
 #' @noRd
-#' @return a list of points in the right format for the query
+#' @return a vector of points in the right format for the query
 x_to_iso <- function(x){
 
    if (!inherits(x, c("sf", "sfc"))) {
@@ -159,10 +166,10 @@ x_to_iso <- function(x){
            call. = F)
    }
 
-   x <- st_transform(x, 4326)
-   x <- as.list(gsub( "[c|(|)| ]", "", st_geometry(x)))
+   coords <- sf::st_coordinates(sf::st_transform(x, 4326))
+   formated_coords <- apply(coords, 1, paste, collapse = ",")
 
-   return(x)
+   return(formated_coords)
 }
 
 #' @title build_iso_query
@@ -175,25 +182,36 @@ x_to_iso <- function(x){
 #'
 #' @return `httr2_request` object
 
-build_iso_query <- function(point, source, value,
-                        type, profile, direction,
-                        constraints, distance_unit, time_unit) {
+build_iso_query <- function(
+      point,
+      source,
+      value,
+      type,
+      profile,
+      direction,
+      constraints,
+      distance_unit,
+      time_unit
+   ){
 
    req <- request("https://data.geopf.fr/") |>
       req_url_path_append("navigation", "isochrone") |>
       req_options(ssl_verifypeer = 0) |>
-      req_url_query(point = point,
-                    resource =  paste0("bdtopo-", source),
-                    costValue = value,
-                    costType = type,
-                    profile = profile,
-                    direction = direction,
-                    constraints = constraints,
-                    geometryFormat = "geojson",
-                    distanceUnit = distance_unit,
-                    timeUnit = time_unit,
-                    crs = "EPSG:4326"
-                    )
+      req_url_query(
+         point = point,
+         resource =  paste0("bdtopo-", source),
+         costValue = value,
+         costType = type,
+         profile = profile,
+         direction = direction,
+         constraints = constraints,
+         geometryFormat = "wkt",
+         distanceUnit = distance_unit,
+         timeUnit = time_unit,
+         crs = "EPSG:4326"
+      )
+
+   return(req)
 }
 
 #' @title Calculate isodistance
@@ -211,23 +229,27 @@ build_iso_query <- function(point, source, value,
 #' @param dist `numeric`; A quantity of time.
 #' @export
 #'
-get_isodistance <- function(x,
-                            dist,
-                            unit = "meter",
-                            source = "pgr",
-                            profile = "car",
-                            direction = "departure",
-                            constraints = NULL){
+get_isodistance <- function(
+      x,
+      dist,
+      unit = "meter",
+      source = "pgr",
+      profile = "car",
+      direction = "departure",
+      constraints = NULL
+   ){
 
-   res <- get_iso(x,
-                  value = dist,
-                  type = "distance",
-                  profile = profile,
-                  time_unit = NULL,
-                  distance_unit = unit,
-                  direction = direction,
-                  source = source,
-                  constraints = NULL)
+   res <- get_iso(
+      x,
+      value = dist,
+      type = "distance",
+      profile = profile,
+      time_unit = NULL,
+      distance_unit = unit,
+      direction = direction,
+      source = source,
+      constraints = NULL
+   )
 
    return(res)
 }
@@ -248,23 +270,27 @@ get_isodistance <- function(x,
 #' @param unit see `time_unit` and `distance_unit` param.
 #' @export
 #'
-get_isochrone <- function(x,
-                          time,
-                          unit = "minute",
-                          source = "pgr",
-                          profile = "car",
-                          direction = "departure",
-                          constraints = NULL){
+get_isochrone <- function(
+      x,
+     time,
+     unit = "minute",
+     source = "pgr",
+     profile = "car",
+     direction = "departure",
+     constraints = NULL
+    ){
 
-   res <- get_iso(x,
-                  value = time,
-                  type = "time",
-                  profile = profile,
-                  time_unit = unit,
-                  distance_unit = NULL,
-                  direction = direction,
-                  source = source,
-                  constraints = NULL)
+   res <- get_iso(
+      x,
+      value = time,
+      type = "time",
+      profile = profile,
+      time_unit = unit,
+      distance_unit = NULL,
+      direction = direction,
+      source = source,
+      constraints = NULL
+   )
 
    return(res)
 }
