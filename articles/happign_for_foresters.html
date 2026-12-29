@@ -408,6 +408,8 @@ regulations).</li>
 :</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cour_eau</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_wfs.html">get_wfs</a></span><span class="op">(</span><span class="va">camors</span>, <span class="st">"BDTOPO_V3:cours_d_eau"</span>, <span class="fu"><a href="../reference/spatial_predicates.html">intersects</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; ⠙ iterating 1 done (0.41/s) | 2.5s</span></span>
+<span><span class="co">#&gt; iterating <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span> 100% | ETA:  0s</span></span>
 <span><span class="va">detail_hydro</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_wfs.html">get_wfs</a></span><span class="op">(</span><span class="va">camors</span>, <span class="st">"BDTOPO_V3:detail_hydrographique"</span>, <span class="fu"><a href="../reference/spatial_predicates.html">intersects</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">surf_hydro</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_wfs.html">get_wfs</a></span><span class="op">(</span><span class="va">camors</span>, <span class="st">"BDTOPO_V3:surface_hydrographique"</span>, <span class="fu"><a href="../reference/spatial_predicates.html">intersects</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="co"># water detected by satellite</span></span>
 <span></span>
