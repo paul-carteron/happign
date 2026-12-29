@@ -11,7 +11,7 @@
 #' @param data_type Should be `"wfs"`, `"wms-r"` or `"wmts"`. See details for more
 #' information about these Web services formats.
 #' @param apikey API key from `get_apikeys()` or directly from the
-#' [IGN website](https://geoservices.ign.fr/services-web-experts)
+#' [IGN website](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/)
 #'
 #' @details
 #' * `"wfs"` : Web Feature Service designed to return data in vector format (line,

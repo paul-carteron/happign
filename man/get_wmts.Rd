@@ -19,13 +19,13 @@ France.}
 
 \item{layer}{\code{character}; layer name from
 \code{get_layers_metadata(apikey, "wms")} or directly from
-\href{https://geoservices.ign.fr/services-web-experts}{IGN website}.}
+\href{https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/}{IGN website}.}
 
 \item{zoom}{\code{integer} between 0 and 21; at low zoom levels, a small set of
 map tiles covers a large geographical area. In other words, the smaller
 the zoom level, the less precise the resolution. For conversion between zoom
 level and resolution see
-\href{https://geoservices.ign.fr/documentation/services/services-geoplateforme/diffusion#70062}{WMTS IGN Documentation}}
+\href{https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/diffusion/wmts/}{WMTS IGN Documentation}}
 
 \item{crs}{\code{numeric}, \code{character}, or object of class \code{sf} or \code{sfc}.
 It is set to EPSG:2154 by default. See \code{\link[sf:st_crs]{sf::st_crs()}} for more detail.}

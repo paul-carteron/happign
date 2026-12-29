@@ -18,7 +18,7 @@ Needs to be located in France.}
 
 \item{layer}{\code{character}; layer name obtained from
 \code{get_layers_metadata("wms-r")} or the
-\href{https://geoservices.ign.fr/services-web-experts}{IGN website}.}
+\href{https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/}{IGN website}.}
 
 \item{read_sf}{\code{logical}; if \code{TRUE} an \code{sf} object is returned but
 response times may be higher.}

@@ -17,7 +17,7 @@
 #' @param apikey `character`; API key from get_apikeys() or directly from the IGN website
 #' @param layer `character`; layer name obtained from
 #' `get_layers_metadata("wms-r")` or the
-#' [IGN website](https://geoservices.ign.fr/services-web-experts).
+#' [IGN website](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/).
 #' @param read_sf `logical`; if `TRUE` an `sf` object is returned but
 #' response times may be higher.
 #' @param version `character`; old param
@@ -153,7 +153,7 @@ get_location_info <- function(x,
 #' Check if a wms layer is queryable with GetFeatureInfo.
 #'
 #' @param apikey API key from `get_apikeys()` or directly
-#' from the [IGN website](https://geoservices.ign.fr/services-web-experts)
+#' from the [IGN website](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/)
 #'
 #' @seealso
 #' [get_location_info()]

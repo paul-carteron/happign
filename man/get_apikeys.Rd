@@ -10,9 +10,7 @@ get_apikeys()
 \code{character}
 }
 \description{
-All API keys are manually extract from this
-\href{https://geoservices.ign.fr/documentation/services/tableau_ressources}{table}
-provided by IGN.
+List of all API keys from IGN
 }
 \examples{
 \dontrun{

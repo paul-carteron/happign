@@ -19,12 +19,12 @@
 #' France.
 #' @param layer `character`; layer name from
 #' `get_layers_metadata(apikey, "wms")` or directly from
-#' [IGN website](https://geoservices.ign.fr/services-web-experts).
+#' [IGN website](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/).
 #' @param zoom `integer` between 0 and 21; at low zoom levels, a small set of
 #' map tiles covers a large geographical area. In other words, the smaller
 #' the zoom level, the less precise the resolution. For conversion between zoom
 #' level and resolution see
-#' [WMTS IGN Documentation](https://geoservices.ign.fr/documentation/services/services-geoplateforme/diffusion#70062)
+#' [WMTS IGN Documentation](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/diffusion/wmts/)
 #' @param crs `numeric`, `character`, or object of class `sf` or `sfc`.
 #' It is set to EPSG:2154 by default. See [sf::st_crs()] for more detail.
 #' @param filename `character` or `NULL`; filename or a open connection for

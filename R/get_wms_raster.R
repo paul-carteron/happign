@@ -17,7 +17,7 @@
 #' @param x Object of class `sf` or `sfc`, located in France.
 #' @param layer `character`; layer name obtained from
 #' `get_layers_metadata("wms-r")` or the
-#' [IGN website](https://geoservices.ign.fr/services-web-experts).
+#' [IGN website](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/).
 #' @param rgb `boolean`; if set to `TRUE`, downloads an RGB image. If set
 #' to `FALSE`, downloads a single band with floating point values.
 #' See details for more information.

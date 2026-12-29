@@ -59,7 +59,7 @@ To retrieve data using `happign`, two pieces of information are required:
 
 ## Layer names
 
-Layer names can be obtained directly from the IGN website. For example, in the **WFS** service, the first layer listed in the [*Administratif* category](https://geoservices.ign.fr/services-web-experts-administratif) is: `"ADMINEXPRESS-COG-CARTO.LATEST:arrondissement"`
+Layer names can be obtained directly from the IGN website. For example, in the **WFS** service, the first layer listed in the [*Administratif* category](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/-administratif) is: `"ADMINEXPRESS-COG-CARTO.LATEST:arrondissement"`
 
 To avoid copying layer names manually, `happign` provides the `get_layers_metadata()` function, which queries the IGN services directly and always returns the most up-to-date list of available layers.
 
@@ -167,7 +167,7 @@ For raster data, the workflow is very similar, but relies on the `get_wms_raster
 
 *Note that the resolution must be expressed in the same coordinate reference system as the `crs` parameter.*
 
-The [*Altimétrie* category](https://geoservices.ign.fr/services-web-experts-altimetrie) provides several elevation-related datasets. A common example is the **Digital Elevation Model (DEM)**.
+The [*Altimétrie* category](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/-altimetrie) provides several elevation-related datasets. A common example is the **Digital Elevation Model (DEM)**.
 
 In the example below, the administrative boundaries of Penmarc’h are used to download a DEM. For elevation data, we are interested in numeric pixel values rather than RGB colors, which is why `rgb = FALSE` is used.
 

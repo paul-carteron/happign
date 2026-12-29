@@ -78,7 +78,7 @@ object of class \code{sf} with \code{POLYGON} geometry
 Calculates isochrones or isodistances in France from an sf object using the
 IGN API on the Géoportail platform. The reference data comes from the IGN
 BD TOPO® database. For further information see IGN
-\href{https://geoservices.ign.fr/documentation/services/api-et-services-ogc/isochrone/api}{documentation.}
+\href{https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-isochrone-isodistance/}{documentation.}
 }
 \section{Functions}{
 \itemize{
