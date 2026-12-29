@@ -29,7 +29,8 @@ get_location_info(x,
 - layer:
 
   `character`; layer name obtained from `get_layers_metadata("wms-r")`
-  or the [IGN website](https://geoservices.ign.fr/services-web-experts).
+  or the [IGN
+  website](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/).
 
 - read_sf:
 

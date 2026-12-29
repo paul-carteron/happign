@@ -15,7 +15,7 @@ are_queryable(apikey)
   API key from
   [`get_apikeys()`](https://paul-carteron.github.io/happign/reference/get_apikeys.md)
   or directly from the [IGN
-  website](https://geoservices.ign.fr/services-web-experts)
+  website](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/)
 
 ## Value
 
