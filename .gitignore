@@ -1,4 +1,14 @@
-docs
-.RData
-.Rproj.user
+# R and RStudio
+*.Rproj
+.Rproj.user/
 .Rhistory
+.RData
+.Ruserdata
+
+# Generated website
+/docs/
+
+# Local development
+/notes/
+/.positai/
+/.claude/

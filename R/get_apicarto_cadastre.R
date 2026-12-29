@@ -216,10 +216,10 @@ get_apicarto_cadastre <- function(x,
 
 
 #' @name fetch_data
-#' @importFrom httr2 request req_url_path req_url_path_append req_options req_method
-#' req_url_query req_perform_iterative iterate_with_offset
+#' @importFrom httr2 request req_url_path req_url_path_append
+#' @importFrom httr2 req_options req_method req_url_query
+#' @importFrom httr2 req_perform_iterative iterate_with_offset
 #' @noRd
-#'
 #' @description Fecth data from args
 fetch_data <- function(args, type, progress) {
 

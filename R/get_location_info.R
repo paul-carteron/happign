@@ -27,7 +27,7 @@
 #' @export
 #'
 #' @importFrom httr2 request req_perform req_url_path_append req_url_query
-#' req_user_agent resp_body_string
+#'    req_user_agent resp_body_string
 #' @importFrom sf read_sf st_bbox st_transform
 #' @importFrom jsonlite toJSON parse_json
 #'
@@ -163,7 +163,7 @@ get_location_info <- function(x,
 #' @export
 #'
 #' @importFrom httr2 request req_url_path_append req_user_agent req_url_query
-#' req_perform resp_body_xml
+#'    req_perform resp_body_xml
 #' @importFrom xml2 xml_find_all xml_text
 #'
 are_queryable <- function(apikey){

@@ -21,3 +21,5 @@ visual_test
 ^CRAN-SUBMISSION$
 ^docs$
 ^real-tests$
+^\.positai$
+^\.claude$
